@@ -9,8 +9,8 @@ class MathParser:
     def parse_and_draw(self, img, canvas, eraser_rects, debug_mode=False):
         img_gray = cv2.cvtColor(canvas, cv2.COLOR_BGR2GRAY)
         _, thresh = cv2.threshold(img_gray, 50, 255, cv2.THRESH_BINARY)
-        # Halved kernel size for tighter grouping threshold
-        kernel = np.ones((20, 20), np.uint8)
+        # Almost zero margin: rely on connected components directly
+        kernel = np.ones((3, 3), np.uint8)
         dilated = cv2.dilate(thresh, kernel, iterations=1)
         
         contours, _ = cv2.findContours(dilated, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -21,7 +21,8 @@ class MathParser:
         
         for cnt in contours:
             x, y, bw, bh = cv2.boundingRect(cnt)
-            if bw > 10 and bh > 10:
+            # Ignore tiny noise specks. A valid number/symbol must be at least 25px in one dimension.
+            if max(bw, bh) > 25:
                 current_bboxes.append((x, y, bw, bh))
                 bx1, by1, bx2, by2 = x, y, x + bw, y + bh
                 

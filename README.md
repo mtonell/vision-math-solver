@@ -1,32 +1,47 @@
-# Vision Math Solver 🚀
+<div align="center">
+  <img src="frontend/public/favicon.svg" alt="Vision Math Solver Icon" width="120" />
+  <h1>Vision Math Solver </h1>
+  
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.9+-blue.svg" alt="Python Version" />
+    <img src="https://img.shields.io/badge/OpenCV-4.x-green.svg" alt="OpenCV" />
+    <img src="https://img.shields.io/badge/PyTorch-CNN-EE4C2C.svg" alt="PyTorch" />
+    <img src="https://img.shields.io/badge/React-Vite-61DAFB.svg" alt="React" />
+    <img src="https://img.shields.io/badge/Docker-Supported-2496ED.svg" alt="Docker" />
+  </p>
 
-> **[Insert Main Project Demo GIF/Video Here]**  
-> *(Tip: Record a 15-second clip of you drawing an equation, zooming in on the result, and grabbing a number to drag it. Replace this text with `![Demo](path_to_video.gif)`)*
+  <p><b>An interactive, real-time Computer Vision application that lets you draw and solve math equations in the air</b></p>
+  
+  <br/>
+  
+  ![Vision Math Solver Demo](demo/app_fast.webp)
+</div>
 
-Vision Math Solver is an interactive, real-time Computer Vision application that allows you to draw mathematical equations in the air using your hand, parse them using a custom Convolutional Neural Network (CNN), and solve them instantly on your screen.
+<br/>
 
-## ✨ Features
+Vision Math Solver allows you to draw mathematical equations in the air using your hand, parse them using a CNN, and solve them instantly on your screen.
+
+## Features
 * **Air Drawing:** Hold your index finger up to draw math equations directly onto your camera feed.
 * **Spatial Parsing & CNN Inference:** A custom-trained CNN categorizes your hand-drawn digits and mathematical symbols, intelligently grouping them using 2D spatial bounding box algorithms.
 * **Pinch-to-Drag:** Grab parsed numbers with your thumb and index finger to move them around the virtual canvas!
 * **Full-Stack Architecture:** 
-  * 🎨 **Frontend:** React (Vite) interface running on a highly optimized Nginx web server.
-  * ⚙️ **Backend:** FastAPI handling real-time WebSockets, OpenCV image processing, and SymPy math evaluation.
+  * **Frontend:** React (Vite) interface running on a highly optimized Nginx web server.
+  * **Backend:** FastAPI handling real-time WebSockets, OpenCV image processing, and SymPy math evaluation.
 
 ---
 
-## 👁️ AI Vision Mode
+## AI Vision Mode
 
 Want to see exactly how the AI interprets your hand-drawn math? 
 
 Toggle the **👁️ AI Vision** button in the web UI to instantly reveal the underlying Neural Network bounding boxes, confidence score percentages, and the 3D MediaPipe hand tracking skeleton layered directly over the camera feed.
 
-> **[Insert AI Vision Demo GIF/Video Here]**  
-> *(Tip: Record a 10-second clip of you clicking the AI Vision button and drawing a number so the green bounding boxes appear. Replace this text with `![AI Vision](path_to_video.gif)`)*
+![AI Vision Mode](demo/ai_vision_fast.webp)
 
 ---
 
-## ✋ Gestures
+## Gestures
 * **Right Index Finger (👆):** Draw ink on the canvas.
 * **Right Thumbs Up (👍):** Save the current equation to your history sidebar (Hold for 1 second).
 * **Right Pinch (🤏):** Grab a parsed bounding box and drag it around.
@@ -37,7 +52,7 @@ Toggle the **👁️ AI Vision** button in the web UI to instantly reveal the un
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 * **Computer Vision:** OpenCV, MediaPipe (Hand Tracking)
 * **AI / Deep Learning:** ONNX Runtime, PyTorch (Custom CNN Model)
 * **Backend:** Python, FastAPI, Uvicorn, WebSockets, SymPy
@@ -46,7 +61,7 @@ Toggle the **👁️ AI Vision** button in the web UI to instantly reveal the un
 
 ---
 
-## 🚀 Quick Start (Docker)
+## Quick Start (Docker)
 The easiest way to run the application is using the provided Docker containers. The backend has been optimized for CPU-only ONNX inference, and the frontend uses an ultra-lightweight multi-stage Nginx build.
 
 1. Ensure you have Docker Desktop installed.
@@ -59,7 +74,7 @@ docker compose up --build
 
 ---
 
-## 💻 Manual Setup (Standalone OpenCV Demo)
+## Manual Setup (Standalone OpenCV Demo)
 If you prefer not to use Docker or React, you can run the standalone OpenCV native demo script (`main.py`) which draws the UI natively over your webcam feed.
 
 ```bash
@@ -77,25 +92,7 @@ python main.py
 
 ---
 
-## 🧠 Training the CNN (Advanced)
-By default, the application runs a highly optimized ONNX binary (`cnn_model.onnx`) for blazing-fast inference, which completely removes the need for PyTorch in production. 
-
-If you wish to re-train the neural network yourself or modify the architecture, you will need to install the heavy Machine Learning libraries manually:
-
-```bash
-# 1. Install ML Engineering dependencies
-pip install torch torchvision onnx onnxscript
-
-# 2. Train the model (Outputs cnn_model.pth)
-python training/train_model.py
-
-# 3. Export the newly trained PyTorch model back to ONNX for production
-python convert_to_onnx.py
-```
-
----
-
-## 🔮 Future Works
+## Future Works
 While the current version of Vision Math Solver is highly capable, there are several exciting avenues planned for future development:
 * **Advanced Neural Architecture:** Upgrade the custom CNN to a deeper, more robust architecture for improved handwriting generalization.
 * **Expanded Symbol Library:** Add support for complex mathematical symbols such as parentheses `()`, equals `=`, exponents `^`, and square roots `√`.
