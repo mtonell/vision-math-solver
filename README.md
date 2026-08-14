@@ -12,6 +12,8 @@
 
   <p><b>An interactive, real-time Computer Vision application that lets you draw and solve math equations in the air</b></p>
   
+  <h3><a href="https://mtonell.github.io/vision-math-solver/">TRY IT!</a></h3>
+
   <br/>
   
   ![Vision Math Solver Demo](demo/app_fast.webp)
