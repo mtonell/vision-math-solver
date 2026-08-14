@@ -1,9 +1,0 @@
-opencv-python
-mediapipe
-numpy
-onnxruntime
-pillow
-sympy
-fastapi
-uvicorn
-websockets
